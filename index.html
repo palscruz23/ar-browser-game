@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>AR Monster Catcher</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #111; font-family: system-ui, sans-serif; color: #fff; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(#335, #243); }
+  #canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #hud { position: fixed; top: env(safe-area-inset-top, 0); left: 0; right: 0; display: flex; justify-content: space-between; padding: 10px; pointer-events: none; }
+  .pill { background: rgba(0,0,0,.55); border-radius: 20px; padding: 8px 14px; font-weight: 600; pointer-events: auto; border: 0; color: #fff; font-size: 16px; }
+  #toast { position: fixed; top: 22%; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 800; text-shadow: 0 2px 8px #000; opacity: 0; transition: opacity .25s; pointer-events: none; text-align: center; }
+  #toast.show { opacity: 1; }
+  #arrow { position: fixed; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: none; pointer-events: none; font-size: 38px; line-height: 44px; text-align: center; text-shadow: 0 2px 6px #000; }
+  #dex { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; padding: 60px 20px 20px; overflow: auto; }
+  #dex.open { display: block; }
+  #dex h2 { margin-top: 0; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #444; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; }
+  #start { position: fixed; inset: 0; background: #14182a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 16px; }
+  #start button { font-size: 20px; padding: 14px 32px; border-radius: 30px; border: 0; background: #ffcb05; color: #222; font-weight: 800; }
+  #start small { opacity: .7; max-width: 320px; }
+</style>
+</head>
+<body>
+<video id="video" playsinline muted autoplay></video>
+<canvas id="canvas"></canvas>
+<div id="hud">
+  <div class="pill" id="count">Caught: 0</div>
+  <button class="pill" id="dexBtn">Collection</button>
+</div>
+<div id="arrow">&#10148;</div>
+<div id="toast"></div>
+<div id="dex"><button class="pill" id="dexClose" style="position:absolute;top:14px;right:14px">Close</button><h2>Collection</h2><div id="dexList"></div></div>
+<div id="start">
+  <h1>AR Monster Catcher</h1>
+  <p>Point your phone around. Find monsters and tap them to throw a ball.</p>
+  <button id="startBtn">Start</button>
+  <small>Needs camera and motion sensor permission. Must be served over HTTPS.</small>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
